@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Demo Generator</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.controls {
+  padding: 20px;
+  background: #f4f4f4;
+}
+
+input, select, button {
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.preview {
+  margin-top: 20px;
+}
+
+.template1 header { background: black; color: white; padding: 20px; }
+.template2 header { background: darkblue; color: white; padding: 20px; }
+.template3 header { background: darkgreen; color: white; padding: 20px; }
+
+section {
+  padding: 40px;
+}
+
+footer {
+  padding: 20px;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+  <h2>Demo Website Generator</h2>
+
+  <input type="text" id="shopName" placeholder="Enter Shop Name">
+
+  <select id="templateSelect">
+    <option value="template1">Template 1</option>
+    <option value="template2">Template 2</option>
+    <option value="template3">Template 3</option>
+  </select>
+
+  <input type="color" id="colorPicker">
+
+  <button onclick="generateWebsite()">Generate Demo</button>
+</div>
+
+<div id="websitePreview" class="preview"></div>
+
+<script>
+function generateWebsite() {
+  var name = document.getElementById("shopName").value;
+  var template = document.getElementById("templateSelect").value;
+  var color = document.getElementById("colorPicker").value;
+
+  document.getElementById("websitePreview").innerHTML = `
+    <div class="${template}">
+      <header style="background:${color};">
+        <h1>${name}</h1>
+      </header>
+
+      <section>
+        <h2>Welcome to ${name}</h2>
+        <p>Your trusted local business website demo.</p>
+      </section>
+
+      <section>
+        <h2>About ${name}</h2>
+        <p>${name} provides quality services and customer satisfaction.</p>
+      </section>
+
+      <footer style="background:${color};">
+        © 2026 ${name}. All rights reserved.
+      </footer>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

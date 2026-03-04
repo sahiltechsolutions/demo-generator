@@ -2,11 +2,11 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Website Demo Generator</title>
+<title>Pro Demo Website Generator</title>
 
 <style>
 body {
-  font-family: Arial;
+  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
   text-align: center;
@@ -20,24 +20,37 @@ body {
 input, select, button {
   padding: 10px;
   margin: 5px;
+  width: 90%;
+  max-width: 300px;
+}
+
+button {
   cursor: pointer;
+  background: black;
+  color: white;
+  border: none;
 }
 
 .preview {
   margin-top: 20px;
 }
 
-.template1 header { background: black; color: white; padding: 20px; }
-.template2 header { background: darkblue; color: white; padding: 20px; }
-.template3 header { background: darkgreen; color: white; padding: 20px; }
-
 section {
-  padding: 40px;
+  padding: 40px 20px;
 }
 
 footer {
   padding: 20px;
   color: white;
+}
+
+a.action-btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: white;
+  border-radius: 5px;
 }
 </style>
 </head>
@@ -45,18 +58,24 @@ footer {
 <body>
 
 <div class="controls">
-  <h2>Demo Website Generator</h2>
+  <h2>🔥 Pro Website Demo Generator</h2>
 
-  <input type="text" id="shopName" placeholder="Enter Shop Name">
+  <input type="text" id="shopName" placeholder="Enter Business Name">
+
+  <input type="text" id="phoneNumber" placeholder="Enter Phone Number">
+
+  <input type="text" id="location" placeholder="Enter Location">
 
   <select id="templateSelect">
-    <option value="template1">Template 1</option>
-    <option value="template2">Template 2</option>
-    <option value="template3">Template 3</option>
+    <option value="tech">💻 Tech Business</option>
+    <option value="business">🏢 Local Business</option>
+    <option value="salon">☕ Salon / Cafe</option>
   </select>
 
+  <label>Select Theme Color:</label><br>
   <input type="color" id="colorPicker">
 
+  <br>
   <button onclick="generateWebsite()">Generate Demo</button>
 </div>
 
@@ -64,28 +83,72 @@ footer {
 
 <script>
 function generateWebsite() {
+
   var name = document.getElementById("shopName").value;
+  var phone = document.getElementById("phoneNumber").value;
+  var location = document.getElementById("location").value;
   var template = document.getElementById("templateSelect").value;
   var color = document.getElementById("colorPicker").value;
 
-  document.getElementById("websitePreview").innerHTML = `
-    <div class="${template}">
-      <header style="background:${color};">
+  var whatsappLink = "https://wa.me/91" + phone;
+  var callLink = "tel:" + phone;
+
+  let content = "";
+
+  if(template === "tech"){
+    content = `
+      <header style="background:#111;color:white;padding:30px;">
         <h1>${name}</h1>
+        <p>Innovative Digital & IT Solutions</p>
       </header>
-
       <section>
-        <h2>Welcome to ${name}</h2>
-        <p>Your trusted local business website demo.</p>
+        <h2>Our Services</h2>
+        <p>Website Development | App Development | Computer Repair</p>
       </section>
+    `;
+  }
+
+  else if(template === "business"){
+    content = `
+      <header style="background:${color};color:white;padding:30px;">
+        <h1>${name}</h1>
+        <p>Your Trusted Local Store</p>
+      </header>
+      <section>
+        <h2>Why Choose Us?</h2>
+        <p>Quality Products | Best Prices | Customer Satisfaction</p>
+      </section>
+    `;
+  }
+
+  else if(template === "salon"){
+    content = `
+      <header style="background:#f8c8dc;padding:30px;">
+        <h1>${name}</h1>
+        <p>Style • Beauty • Confidence</p>
+      </header>
+      <section>
+        <h2>Our Services</h2>
+        <p>Hair Styling | Makeup | Skin Care | Coffee & Snacks</p>
+      </section>
+    `;
+  }
+
+  document.getElementById("websitePreview").innerHTML = `
+    <div>
+      ${content}
 
       <section>
-        <h2>About ${name}</h2>
-        <p>${name} provides quality services and customer satisfaction.</p>
+        <h2>Contact Us</h2>
+        <p>📍 ${location}</p>
+        <p>📞 ${phone}</p>
+
+        <a href="${callLink}" class="action-btn" style="background:${color};">Call Now</a>
+        <a href="${whatsappLink}" class="action-btn" style="background:green;">WhatsApp</a>
       </section>
 
       <footer style="background:${color};">
-        © 2026 ${name}. All rights reserved.
+        © 2026 ${name}. All Rights Reserved.
       </footer>
     </div>
   `;
